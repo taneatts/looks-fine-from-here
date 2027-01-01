@@ -13,7 +13,7 @@ export const SLOTS = SHIFTS.flatMap((C, level) => (C.masters || []).map((_, k) =
 const HARDER = [.6, .7, .8, .82, .86, .9, .94, .97, 1, 1], SECS = [19, 19, 18, 18, 18, 17, 17, 17, 16, 16]; // most people do not find it the first time; every try after that is a little easier and a little longer
 const SMALL = ['tiny', 'peep', 'patch', 'hole'], BACKS = [...SMALL, 'float', 'typo'], FRONTS = ['paint', 'gone', 'flip'];
 // what may be missing, or have another colour, without giving itself away: only what looks complete as long as you do not compare it with the photograph
-const PARTS = {
+export const PARTS = {
   paint: { kettle: ['knob', 'lid', 'spout', 'flower'], mug: ['heart'], chair: ['cushion'], duck: ['beak'], cat: ['collar', 'bell', 'coin'], clock: ['hammer', 'bell+bell2', 'foot+foot2'], car: ['lights', 'stripe'], cactus: ['flower', 'pot', 'arm+arm2'], robot: ['antenna', 'face', 'arm+arm2', 'leg+leg2'], radio: ['handle', 'speaker', 'knob+knob2'], sandwich: ['cheese', 'tomato', 'olive', 'lettuce'], glove: ['cuff'] },
   gone: { kettle: ['knob', 'flower'], mug: ['heart', 'handle'], chair: ['cushion'], duck: ['wings'], cat: ['bell', 'coin', 'feet', 'collar+bell'], clock: ['hammer', 'foot+foot2'], car: ['lights', 'stripe'], cactus: ['spines', 'arm', 'arm2', 'flower'], robot: ['antenna', 'arm+arm2'], radio: ['dial', 'handle', 'aerial', 'knob+knob2'], sandwich: ['cheese', 'tomato', 'olive', 'lettuce'], glove: ['finger', 'finger2', 'finger3', 'finger4'] },
 };

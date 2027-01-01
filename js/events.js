@@ -16,7 +16,7 @@ export function events(X) {
   const mesh = i => pool[i] ||= (() => { const m = new THREE.Mesh(NONE(), surface()); m.castShadow = true; m.visible = false; scene.add(m); return m; })(), sticker = i => stickers[i] ||= new THREE.Mesh(booth.mark.geometry, booth.mark.material);
   const prime = i => booth.renderer.compile(mesh(i), booth.camera, scene); // the places on the belt get their paint before the first rush
   const half = () => Math.tan(booth.camera.fov * Math.PI / 360) * 7.2 * (booth.far || 1) * booth.camera.aspect;
-  async function wrong(kinds, t, flat) { for (const k of shuffle(kinds)) { if (!can(k, t, {})) continue; let c = places(k, t); if (flat && !KINDS[k].whole) c = c.filter(p => Math.abs(p.d.y) < .6 && p.d.z < .45); for (const p of c.slice(0, 3)) { const f = await good(p, t); if (f) return f; await later(); } } return null; }
+  async function wrong(kinds, t, flat) { for (const k of shuffle(kinds)) { if (!can(k, t, {})) continue; let c = places(k, t, flat); if (flat && !KINDS[k].whole) c = c.filter(p => Math.abs(p.d.y) < .6 && p.d.z < .45); for (const p of c.slice(0, 3)) { const f = await good(p, t, flat); if (f) return f; await later(); } } return null; } /* flat: the rush hour, where everything is small and rides past, keeps its mistakes big */
   const free = l => { for (const o of l) toss(o.t, o.f); };
   function begin(C) { hide(); want.rush = endless(C) || C.rush !== undefined; want.twins = endless(C) ? 1 : C.twins?.length || 0; while (pairs.length > want.twins) free([pairs.pop()]); if (!want.rush) { free(stock); stock = []; } fill(); }
   async function fill() { // everything for the short games is made in the background, long before it is needed; what is ready stays for the next try
