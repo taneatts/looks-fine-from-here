@@ -117,3 +117,5 @@ body.menu #corner { z-index: 6; top: max(14px, env(safe-area-inset-top)); left: 
 /* the photo on the slip is the very picture a real AI (Meshy) was given: say so */
 #slip .snap { position: relative; flex: none; align-self: flex-start; display: block; line-height: 0; } #slip .snap b { display: none; position: absolute; left: -7px; bottom: -11px; rotate: -4deg; font: 700 12px/1.45 var(--text); white-space: nowrap; color: #fffaf0; background: #0f6b57; padding: 2px 7px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); } #slip.ai .snap b { display: block; }
 @media (max-aspect-ratio: 115/100) { #slip .snap b { font-size: 10px; padding: 0 5px; left: -4px; bottom: -10px; } }
+@media (max-width: 440px) and (max-aspect-ratio: 115/100) { #dots { flex-wrap: wrap; max-width: 122px; margin-left: auto; margin-right: auto; row-gap: 3px; } #score b { font-size: 25px; } } /* thirteen things and two stars in two rows, so that five figures of points fit beside them */
+@media (max-width: 385px) and (max-aspect-ratio: 115/100) { #dots { max-width: 82px; } }
