@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Looks Fine From Here</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0d1211">
+<meta name="description" content="A machine makes everything from photographs, so it only knows the front of things. Turn them round, stamp what is wrong, and mind the side you never look at: it learns.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GOODSIDE"><meta property="og:title" content="Looks Fine From Here"><meta property="og:description" content="Everything here was made from one photo of its front. Turn it round. A 3D game in the browser, in English and Thai."><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://taneatts.github.io/looks-fine-from-here/"><meta property="og:image" content="https://taneatts.github.io/looks-fine-from-here/pics/cover.jpg"><meta name="twitter:image" content="https://taneatts.github.io/looks-fine-from-here/pics/cover.jpg"><link rel="canonical" href="https://taneatts.github.io/looks-fine-from-here/">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c8a24a'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='%23090b0c'/%3E%3Ccircle cx='16' cy='16' r='6.4' fill='%23f0502a'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23090b0c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sign-en.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sign-th.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-500-en.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-500-th.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700-en.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700-th.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lamp-th.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hand-en.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hand-th.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head><body>
+<canvas id="c"></canvas><div id="shade"></div>
+<div id="hud" hidden><div id="score"><b>0</b><span></span></div><div id="prog"><span id="time"></span><div id="dots"></div></div><div id="lives"><i></i><i></i><i></i></div></div>
+<div id="slip" hidden><div class="no"></div><div class="row"><span class="snap"><img decoding="sync" alt=""><b></b></span><div><h3></h3><ul></ul></div></div></div>
+<div id="pop"></div><div id="hint" hidden></div>
+<div id="post" hidden><p></p><i class="key" hidden></i><small></small></div>
+<div id="report" hidden><div class="grade" hidden></div><h2></h2><div class="nums"></div><h4></h4><p class="blind"></p><p class="ball"></p><div class="btns"></div></div>
+<div id="sub" hidden></div><div id="end" hidden></div><div id="pick" hidden></div><button id="forget" type="button" hidden></button>
+<div id="corner"><button id="mute" type="button" aria-label="Sound / เสียง">♪</button><button id="menuB" type="button" aria-label="Menu"><i></i></button><div id="lang" role="group" aria-label="ภาษา / Language"><button type="button" data-l="th">ไทย</button><button type="button" data-l="en">EN</button></div></div>
+<div id="prints" hidden><figure><canvas width="200" height="200"></canvas><figcaption></figcaption></figure><figure><canvas width="200" height="200"></canvas><figcaption></figcaption></figure><figure><canvas width="200" height="200"></canvas><figcaption></figcaption></figure></div>
+<canvas id="rmk" width="192" height="192" hidden></canvas>
+<div id="seal" hidden><b></b><span></span></div>
+<div id="menu" role="dialog" aria-modal="true" hidden><div class="board"><i class="clip"></i><button type="button" class="x"></button><div class="page" tabindex="-1"></div></div></div>
+<div id="flash"></div><div id="load">GOODSIDE</div>
+<script>
+// when it cannot start, it says so in words, and offers the one thing that helps
+(function () {
+  var th = /^th/i.test(navigator.language); try { th = (new URLSearchParams(location.search).get('lang') || JSON.parse(localStorage.getItem('lffh.lang')) || (th ? 'th' : 'en')) === 'th'; } catch (e) {}
+  window.sorry = function (e) {
+    if (window.told) return; window.told = 1; if (window.GAME && window.GAME.ready) th = document.documentElement.lang === 'th'; var gl = !e || /webgl|context/i.test(e.message || e), lost = e === 'lost', l = document.getElementById('load'), b = document.createElement('button'), p = document.createElement('p');
+    p.textContent = lost ? (th ? 'ภาพของเกมหลุดไป เปิดใหม่ได้เลย ตราและสถิติยังอยู่ครบ' : 'The picture was lost. Open the game again: everything you won is still there.') : gl ? (th ? 'เครื่องนี้แสดงภาพ 3D ในเบราว์เซอร์นี้ไม่ได้ ลองเปิดด้วย Chrome, Edge, Safari หรือ Firefox รุ่นล่าสุด' : 'This browser cannot show 3D pictures. Please try a current Chrome, Edge, Safari or Firefox.') : (th ? 'โหลดเกมไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง' : 'The game could not be loaded. Check the connection and try again.');
+    b.type = 'button'; b.textContent = lost ? (th ? 'เปิดเกมใหม่' : 'Open it again') : (th ? 'ลองใหม่' : 'Try again'); b.onclick = function () { location.reload(); }; l.className = 'stop'; l.textContent = ''; l.appendChild(p); l.appendChild(b);
+  };
+  addEventListener('error', function (e) { if (window.GAME && window.GAME.ready) return; if (e.target && e.target !== window) { if (e.target.tagName === 'SCRIPT') window.sorry({ message: 'network' }); } else window.sorry(e.error || { message: e.message || 'network' }); }, true);
+})();
+</script>
+<script nomodule>window.sorry();</script>
+<script type="module" src="js/game.js"></script>
+</body></html>
